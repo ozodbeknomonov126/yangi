@@ -3,190 +3,104 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yangi yil sovg‘asi</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 
 <style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- height:100vh;
- overflow:hidden;
- background:linear-gradient(#050822,#171044,#301b52);
- color:#fff6e3;
- font-family:Nunito,sans-serif;
- text-align:center;
+ margin:0;height:100vh;overflow:hidden;
+ background:#070b2a;color:#fff6e3;
+ font-family:Nunito,sans-serif;text-align:center;
 }
-
-canvas{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
-}
-
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
 main{
- position:relative;
- z-index:2;
- height:100%;
- display:flex;
- align-items:center;
- justify-content:center;
+ position:relative;z-index:1;height:100%;
+ display:flex;align-items:center;justify-content:center;
  padding:20px;
 }
-
-.card{
- max-width:420px;
- width:100%;
-}
-
-h2{
- font:28px Lobster,cursive;
- color:#ffe1a0;
- margin-bottom:35px;
-}
-
-.gift{
- position:relative;
- width:125px;
- height:105px;
- margin:55px auto 35px;
- cursor:pointer;
+.card{width:100%;max-width:650px}
+h2{font:28px Lobster,cursive;color:#ffe1a0}
+#gift{
+ position:relative;width:125px;height:100px;
+ margin:65px auto 40px;cursor:pointer;
  animation:bounce 2s infinite;
 }
-
 .box{
- position:absolute;
- bottom:0;
- width:125px;
- height:78px;
+ position:absolute;bottom:0;width:125px;height:75px;
  background:linear-gradient(135deg,#ffcc50,#e78a22);
- border-radius:8px;
- box-shadow:0 0 35px #ffb52c;
+ border-radius:7px;box-shadow:0 0 30px #ffb52c;
 }
-
 .ribbon{
- position:absolute;
- left:51px;
- top:0;
- width:23px;
- height:105px;
+ position:absolute;left:51px;top:0;width:23px;height:100px;
  background:#fff0a7;
 }
-
 .lid{
- position:absolute;
- top:0;
- left:-9px;
- width:143px;
- height:27px;
- background:#ffdf75;
- border-radius:7px;
+ position:absolute;top:0;left:-9px;width:143px;height:25px;
+ background:#ffdf75;border-radius:6px;
  transition:transform 1s;
 }
-
 .bow{
- position:absolute;
- top:-27px;
- left:38px;
- width:50px;
- height:32px;
- border:9px solid #fff0a7;
- border-radius:50%;
+ position:absolute;top:-28px;left:38px;
+ width:50px;height:32px;
+ border:9px solid #fff0a7;border-radius:50%;
 }
-
-.gift.open .lid{
- transform:translateY(-85px) rotate(-15deg);
-}
-
-.gift.open{
- animation:none;
-}
-
+#gift.open .lid{transform:translateY(-90px) rotate(-18deg)}
 button{
- border:0;
- border-radius:30px;
- padding:13px 27px;
- background:#ffd36b;
- color:#20153c;
- font-size:16px;
- font-weight:800;
- cursor:pointer;
- box-shadow:0 0 20px #ffbd4b55;
+ border:0;border-radius:30px;padding:13px 26px;
+ background:#ffd36b;color:#20153c;
+ font-size:16px;font-weight:800;cursor:pointer;
 }
-
-#result{
- display:none;
- animation:appear 1.5s both;
-}
-
+#show{display:none}
 #name{
- font:clamp(48px,13vw,82px) Lobster,cursive;
- color:#ffd36b;
- text-shadow:0 0 25px #ff9d2e;
+ font:clamp(48px,13vw,100px) Lobster,cursive;
+ color:transparent;
  overflow-wrap:anywhere;
+ margin:10px 0;
+ min-height:1.2em;
 }
-
 #wish{
- font-size:18px;
- line-height:1.7;
- margin:22px auto;
- max-width:340px;
+ max-width:350px;margin:15px auto;
+ font-size:18px;line-height:1.6;
+ opacity:0;transition:opacity 2s;
 }
-
-#again{
- display:none;
- margin-top:15px;
-}
-
+#wish.visible{opacity:1}
+#again{display:none;margin-top:12px}
 @keyframes bounce{
  0%,100%{transform:translateY(0)}
  50%{transform:translateY(-13px)}
 }
-
-@keyframes appear{
- from{opacity:0;transform:scale(.5)}
- to{opacity:1;transform:scale(1)}
-}
-
-.hide{display:none!important}
 </style>
 </head>
 
 <body>
-
-<canvas id="fireworks"></canvas>
+<canvas id="c"></canvas>
 
 <main>
  <div class="card">
 
   <section id="intro">
-   <h2>Siz uchun maxsus sovg‘a bor! 🎁</h2>
-
-   <div class="gift" id="gift">
+   <h2>Siz uchun maxsus sovg‘a! 🎁</h2>
+   <div id="gift">
     <div class="box"></div>
     <div class="ribbon"></div>
     <div class="lid"></div>
     <div class="bow"></div>
    </div>
-
    <button id="open">🎁 Sovg‘ani ochish</button>
   </section>
 
-  <section id="result">
+  <section id="show">
    <h2>Yangi 2027-yil muborak!</h2>
    <div id="name"></div>
-
    <div id="wish">
     Yangi yil sizga sihat-salomatlik,
     oilangizga tinchlik va baraka olib kelsin.
     Orzularingiz ushalsin, har kuningiz
     quvonchga to‘la bo‘lsin! 🎄✨
    </div>
-
    <button id="again">Yana ko‘rish 🎁</button>
   </section>
 
@@ -195,119 +109,264 @@ button{
 
 <script>
 const $=id=>document.getElementById(id);
-
-const canvas=$('fireworks');
+const canvas=$('c');
 const ctx=canvas.getContext('2d');
 
-let W,H,particles=[],rockets=[],active=false;
+let W,H,rockets=[],P=[],N=[];
+let firing=false,started=false,formed=false;
+
+const rnd=(a,b)=>a+Math.random()*(b-a);
 
 function resize(){
  const d=devicePixelRatio||1;
- W=innerWidth;
- H=innerHeight;
+ W=innerWidth;H=innerHeight;
  canvas.width=W*d;
  canvas.height=H*d;
  ctx.setTransform(d,0,0,d,0,0);
 }
-
 addEventListener('resize',resize);
 resize();
 
-const random=(a,b)=>a+Math.random()*(b-a);
+const stars=Array.from({length:120},()=>({
+ x:Math.random(),y:Math.random(),
+ r:rnd(.5,1.7),phase:rnd(0,7)
+}));
 
 function launch(){
  rockets.push({
-  x:random(W*.15,W*.85),
+  x:rnd(W*.12,W*.88),
   y:H,
-  target:random(H*.12,H*.5),
-  color:random(0,360)
+  target:rnd(H*.12,H*.45),
+  color:rnd(0,360),
+  trail:[]
  });
 }
 
 function explode(x,y,color){
- for(let i=0;i<100;i++){
-  const a=random(0,Math.PI*2);
-  const speed=random(1,6);
-  particles.push({
+ for(let i=0;i<115;i++){
+  const a=rnd(0,Math.PI*2);
+  const v=rnd(2,6);
+  P.push({
    x,y,
-   vx:Math.cos(a)*speed,
-   vy:Math.sin(a)*speed,
-   life:1,
+   vx:Math.cos(a)*v,
+   vy:Math.sin(a)*v,
+   life:rnd(.8,1.2),
    color
   });
  }
 }
 
-function animate(){
- ctx.fillStyle='rgba(5,8,34,.22)';
+// Ismni uchqun nuqtalariga aylantirish
+function makeName(){
+ N=[];
+
+ const name=$('name');
+ const off=document.createElement('canvas');
+ const q=off.getContext('2d',{willReadFrequently:true});
+
+ const w=Math.min(W-30,700);
+ const h=170;
+ off.width=w;off.height=h;
+
+ let fontSize=Math.min(115,w*0.9/name.textContent.length);
+ q.font=`${fontSize}px Lobster`;
+ while(q.measureText(name.textContent).width>w-20){
+  fontSize-=3;
+  q.font=`${fontSize}px Lobster`;
+ }
+
+ q.textAlign='center';
+ q.textBaseline='middle';
+ q.fillStyle='white';
+ q.fillText(name.textContent,w/2,h/2);
+
+ const data=q.getImageData(0,0,w,h).data;
+
+ const rect=name.getBoundingClientRect();
+ const cx=rect.left+rect.width/2;
+ const cy=rect.top+rect.height/2;
+
+ for(let y=0;y<h;y+=3){
+  for(let x=0;x<w;x+=3){
+   if(data[(y*w+x)*4+3]>100){
+    N.push({
+     dx:x-w/2,
+     dy:y-h/2,
+     x:rnd(W*.15,W*.85),
+     y:rnd(H*.15,H*.7),
+     speed:rnd(.025,.065),
+     color:rnd(35,55),
+     done:false
+    });
+   }
+  }
+ }
+}
+
+// Salyut va ism animatsiyasi
+function animate(t){
+ const gradient=ctx.createLinearGradient(0,0,0,H);
+ gradient.addColorStop(0,'#050822');
+ gradient.addColorStop(1,'#2b1b5e');
+ ctx.fillStyle=gradient;
  ctx.fillRect(0,0,W,H);
 
- if(active&&Math.random()<.055)launch();
-
- rockets=rockets.filter(r=>{
-  r.y-=7;
-  ctx.fillStyle='#ffd36b';
+ stars.forEach(s=>{
+  ctx.globalAlpha=.4+.4*Math.sin(t/700+s.phase);
+  ctx.fillStyle='white';
   ctx.beginPath();
-  ctx.arc(r.x,r.y,3,0,7);
+  ctx.arc(s.x*W,s.y*H,s.r,0,7);
   ctx.fill();
+ });
+ ctx.globalAlpha=1;
 
-  if(r.y>r.target)return true;
+ if(firing&&Math.random()<.065)launch();
+
+ // Uchayotgan salyutlar
+ rockets=rockets.filter(r=>{
+  r.trail.push([r.x,r.y]);
+  if(r.trail.length>9)r.trail.shift();
+
+  r.y-=Math.max(4,(r.y-r.target)*.045);
+  r.x+=rnd(-.5,.5);
+
+  ctx.strokeStyle='#ffc56b';
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  r.trail.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));
+  ctx.stroke();
+
+  if(r.y>r.target+5)return true;
+
   explode(r.x,r.y,r.color);
   return false;
  });
 
- particles=particles.filter(p=>{
+ // Portlagan salyutlar
+ P=P.filter(p=>{
   p.x+=p.vx;
   p.y+=p.vy;
-  p.vx*=.98;
-  p.vy=p.vy*.98+.035;
+  p.vx*=.96;
+  p.vy=p.vy*.96+.045;
   p.life-=.012;
 
-  ctx.globalAlpha=Math.max(0,p.life);
+  if(p.life<=0)return false;
+
+  ctx.globalAlpha=Math.min(1,p.life);
   ctx.fillStyle=`hsl(${p.color},100%,65%)`;
+  ctx.shadowBlur=10;
+  ctx.shadowColor=`hsl(${p.color},100%,65%)`;
+
   ctx.beginPath();
-  ctx.arc(p.x,p.y,2.3,0,7);
+  ctx.arc(p.x,p.y,2,0,Math.PI*2);
   ctx.fill();
 
-  return p.life>0;
+  ctx.shadowBlur=0;
+  return true;
  });
+
+ // Uchqunlardan ism hosil qilish
+ if(N.length){
+  const rect=$('name').getBoundingClientRect();
+  const cx=rect.left+rect.width/2;
+  const cy=rect.top+rect.height/2;
+
+  N.forEach(p=>{
+   const ox=p.x,oy=p.y;
+   const tx=cx+p.dx;
+   const ty=cy+p.dy;
+
+   p.x+=(tx-p.x)*p.speed;
+   p.y+=(ty-p.y)*p.speed;
+
+   if(Math.abs(tx-p.x)<1.5&&Math.abs(ty-p.y)<1.5){
+    p.done=true;
+   }
+
+   ctx.globalAlpha=.9;
+   ctx.strokeStyle=`hsl(${p.color},100%,65%)`;
+   ctx.lineWidth=2.3;
+   ctx.shadowBlur=9;
+   ctx.shadowColor=`hsl(${p.color},100%,60%)`;
+
+   ctx.beginPath();
+   ctx.moveTo(ox,oy);
+   ctx.lineTo(p.x,p.y);
+   ctx.stroke();
+
+   ctx.shadowBlur=0;
+
+   if(Math.random()<.018){
+    ctx.fillStyle='white';
+    ctx.fillRect(p.x+rnd(-3,3),p.y+rnd(-3,3),2,2);
+   }
+  });
+
+  if(N.every(p=>p.done)&&!formed){
+   formed=true;
+   setTimeout(()=>$('wish').classList.add('visible'),1200);
+   setTimeout(()=>$('again').style.display='inline-block',4500);
+  }
+ }
 
  ctx.globalAlpha=1;
  requestAnimationFrame(animate);
 }
 
-animate();
+requestAnimationFrame(animate);
+
+function getName(){
+ try{
+  return decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ').trim();
+ }catch(e){return '';}
+}
 
 function start(){
+ if(started)return;
+ started=true;
+
+ $('intro').style.display='none';
+ $('show').style.display='block';
+
+ $('name').textContent=getName()||'Aziz do‘stim';
+
+ firing=true;
+ formed=false;
+ N=[];
+ P=[];
+ rockets=[];
+
+ setTimeout(()=>{
+  makeName();
+ },700);
+
+ setTimeout(()=>{
+  firing=false;
+ },12000);
+}
+
+$('open').onclick=()=>{
  $('gift').classList.add('open');
  $('open').disabled=true;
  $('open').textContent='✨ Sovg‘a ochilmoqda...';
- active=true;
-
- setTimeout(()=>{
-  $('intro').style.display='none';
-  $('result').style.display='block';
-
-  let name=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ').trim();
-  $('name').textContent=name||'Aziz do‘stim';
-
-  $('again').style.display='inline-block';
- },1300);
-}
-
-$('open').onclick=start;
+ setTimeout(start,1200);
+};
 
 $('again').onclick=()=>{
- active=false;
- particles=[];
- rockets=[];
- $('result').style.display='none';
+ started=false;
+ firing=false;
+ formed=false;
+ N=[];P=[];rockets=[];
+
+ $('show').style.display='none';
  $('intro').style.display='block';
  $('gift').classList.remove('open');
  $('open').disabled=false;
  $('open').textContent='🎁 Sovg‘ani ochish';
+ $('wish').classList.remove('visible');
+ $('again').style.display='none';
 };
 </script>
-
 </body>
 </html>
+
